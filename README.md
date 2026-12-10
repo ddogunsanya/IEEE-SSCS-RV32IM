@@ -13,6 +13,28 @@ The processor follows a five-stage pipeline:
 
 Six teams will develop individual functional modules that integrate into a complete pipelined processor.
 
+## My Contribution (DD Ogunsanya — Team 1)
+
+I was on **Team 1 (Instruction Decode & Main Control)** and wrote the logic for the two Team 1 modules:
+
+- **`Design_Sources/instruction_decoder.v`**: splits the 32-bit instruction into its fields: `opcode` [6:0], `funct3` [14:12], `funct7` [31:25], `rs1` [19:15], `rs2` [24:20], and `rd` [11:7].
+- **`Design_Sources/control_unit.v`**: combinational main control. It decodes `opcode`, `funct3`, and `funct7` and generates `reg_write`, `mem_read`, `mem_write`, `alu_src`, `alu_a_pc`, `branch`, `jump`, `jalr`, `is_m`, `wb_sel` (writeback source), `imm_sel` (immediate format), and `valid_instruction`. All outputs default to 0, so any encoding that isn't recognized, such as an invalid `funct7`, leaves `valid_instruction` low.
+
+**Instruction coverage in `control_unit.v`:**
+- **R-type** (`0110011`): ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND. It checks `funct7` to tell ADD from SUB and SRL from SRA.
+- **RV32M** (`0110011` with `funct7 = 0000001`): MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU. These set `is_m`.
+- **I-type ALU** (`0010011`): ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI, SRAI.
+- **Loads** (`0000011`): LB, LH, LW, LBU, LHU.
+- **Stores** (`0100011`): SB, SH, SW.
+- **Branches** (`1100011`): BEQ, BNE, BLT, BGE, BLTU, BGEU.
+- **Jumps and upper immediates**: JAL, JALR, LUI, AUIPC.
+
+**Testing:** This work was merged into the club repository through [pull request #4](https://github.com/anindyaranindya-beep/IEEE-SSCS-RV32IM/pull/4), whose description reports that both SystemVerilog testbenches passed: `tb_instruction_decoder.sv` and `tb_control_unit.sv`.
+
+**Where my code is:** On this fork, my completed modules are on the [`team1-controlunitdraft`](https://github.com/ddogunsanya/IEEE-SSCS-RV32IM/tree/team1-controlunitdraft) branch. They are also on `main` in the [club repository](https://github.com/anindyaranindya-beep/IEEE-SSCS-RV32IM/tree/main/Design_Sources). The `main` branch of this fork still has the club's starter templates for both files.
+
+---
+
 ### Processor Specifications
 
 | Parameter | Specification |
