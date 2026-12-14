@@ -31,7 +31,7 @@ I was on **Team 1 (Instruction Decode & Main Control)** and wrote the logic for 
 
 **Testing:** This work was merged into the club repository through [pull request #4](https://github.com/anindyaranindya-beep/IEEE-SSCS-RV32IM/pull/4), whose description reports that both SystemVerilog testbenches passed: `tb_instruction_decoder.sv` and `tb_control_unit.sv`.
 
-**Where my code is:** On this fork, my completed modules are on the [`team1-controlunitdraft`](https://github.com/ddogunsanya/IEEE-SSCS-RV32IM/tree/team1-controlunitdraft) branch. They are also on `main` in the [club repository](https://github.com/anindyaranindya-beep/IEEE-SSCS-RV32IM/tree/main/Design_Sources). The `main` branch of this fork still has the club's starter templates for both files.
+**Where my code is:** My completed modules are in [`Design_Sources/`](https://github.com/ddogunsanya/IEEE-SSCS-RV32IM/tree/main/Design_Sources) on this fork's `main` branch, and on `main` in the [club repository](https://github.com/anindyaranindya-beep/IEEE-SSCS-RV32IM/tree/main/Design_Sources).
 
 ---
 
